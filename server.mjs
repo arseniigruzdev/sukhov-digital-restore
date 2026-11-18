@@ -144,10 +144,17 @@ const server=http.createServer(async(req,res)=>{
    if(mode==='production'&&status===200&&!route){const location=productionLocation(req,url,pathname);if(location){res.writeHead(301,{'Location':location});res.end();return;}}
    const ext=path.extname(file),type=types[ext]||'application/octet-stream';
    if(ext==='.html'){
-    let html=content.toString().replace(noindex,mode==='staging'||status!==200?noindex:'<meta name="robots" content="index, follow">');
+    // Per-page hold: a 200 route with "indexable": false is served with noindex, follow and is left out of sitemap.xml.
+    const robots=mode==='staging'||status!==200?noindex:route?.indexable===false?'<meta name="robots" content="noindex, follow">':'<meta name="robots" content="index, follow">';
+    let html=content.toString().replace(noindex,robots);
     if(mode==='production'&&status===200)html=integrateHtml(html);
     content=Buffer.from(html);
    }
+   if(pathname==='/sitemap.xml')content=Buffer.from(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${manifest.routes.filter(r=>r.status===200&&r.indexable!==false).map(r=>`<url><loc>${manifest.canonicalBase}${r.path}</loc>${r.lastmod?`<lastmod>${r.lastmod}</lastmod>`:''}</url>
+`).join('')}</urlset>
+`);
    if(pathname==='/robots.txt')content=Buffer.from(`User-agent: *\n${mode==='staging'?'Disallow: /':'Allow: /'}\nSitemap: ${manifest.canonicalBase}/sitemap.xml\n`);
    res.writeHead(status,{'Content-Type':type,'Content-Length':content.length,'Cache-Control':ext==='.html'||pathname==='/robots.txt'?'no-cache':'public, max-age=3600'});res.end(req.method==='HEAD'?'':content);
  }catch(error){

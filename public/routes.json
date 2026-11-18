@@ -53,6 +53,17 @@
       "file": "404.html",
       "indexable": false,
       "reason": "No successful archived substantive content in closed download report"
+    },
+    {
+      "path": "/articles/ot-n8n-i-make-k-esb/",
+      "status": 200,
+      "file": "articles/ot-n8n-i-make-k-esb/index.html",
+      "indexable": false,
+      "indexFrom": "2026-11-20",
+      "type": "article",
+      "title": "Когда n8n и make уже мало: переход к интеграционной шине ESB",
+      "description": "Признаки, что no-code сценариев n8n и make уже недостаточно: число систем, нагрузка, гарантированная доставка, аудит. Чем ESB отличается от связок и как их совмещать.",
+      "lastmod": "2026-11-18"
     }
   ],
   "redirects": [
@@ -65,6 +76,12 @@
     {
       "from": "/about",
       "to": "/about/",
+      "status": 301,
+      "preserveQuery": true
+    },
+    {
+      "from": "/articles/ot-n8n-i-make-k-esb",
+      "to": "/articles/ot-n8n-i-make-k-esb/",
       "status": 301,
       "preserveQuery": true
     }
