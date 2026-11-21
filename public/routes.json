@@ -58,12 +58,21 @@
       "path": "/articles/ot-n8n-i-make-k-esb/",
       "status": 200,
       "file": "articles/ot-n8n-i-make-k-esb/index.html",
-      "indexable": false,
-      "indexFrom": "2026-11-20",
+      "indexable": true,
       "type": "article",
       "title": "Когда n8n и make уже мало: переход к интеграционной шине ESB",
       "description": "Признаки, что no-code сценариев n8n и make уже недостаточно: число систем, нагрузка, гарантированная доставка, аудит. Чем ESB отличается от связок и как их совмещать.",
       "lastmod": "2026-11-18"
+    },
+    {
+      "path": "/articles/razbor-zayavok-ii-v-crm/",
+      "status": 200,
+      "file": "articles/razbor-zayavok-ii-v-crm/index.html",
+      "indexable": false,
+      "type": "article",
+      "title": "Как разбирать входящие заявки с ИИ и передавать их в CRM",
+      "description": "Как настроить разбор входящих заявок с ИИ: пять полей карточки, сценарий из четырёх шагов, проверка менеджером, задание для модели и тесты перед запуском.",
+      "lastmod": "2026-11-21"
     }
   ],
   "redirects": [
@@ -82,6 +91,12 @@
     {
       "from": "/articles/ot-n8n-i-make-k-esb",
       "to": "/articles/ot-n8n-i-make-k-esb/",
+      "status": 301,
+      "preserveQuery": true
+    },
+    {
+      "from": "/articles/razbor-zayavok-ii-v-crm",
+      "to": "/articles/razbor-zayavok-ii-v-crm/",
       "status": 301,
       "preserveQuery": true
     }
