@@ -68,7 +68,7 @@
       "path": "/articles/razbor-zayavok-ii-v-crm/",
       "status": 200,
       "file": "articles/razbor-zayavok-ii-v-crm/index.html",
-      "indexable": false,
+      "indexable": true,
       "type": "article",
       "title": "Как разбирать входящие заявки с ИИ и передавать их в CRM",
       "description": "Как настроить разбор входящих заявок с ИИ: пять полей карточки, сценарий из четырёх шагов, проверка менеджером, задание для модели и тесты перед запуском.",
