@@ -17,7 +17,7 @@
       "path": "/cookie-policy/",
       "status": 200,
       "file": "cookie-policy/index.html",
-      "indexable": true,
+      "indexable": false,
       "type": "educational-explainer",
       "title": "Файлы cookie: что это и как ими управлять — Сценарии AI",
       "description": "Что такое файлы cookie, чем отличаются необходимые, аналитические и функциональные cookie и как управлять ими в настройках браузера.",
